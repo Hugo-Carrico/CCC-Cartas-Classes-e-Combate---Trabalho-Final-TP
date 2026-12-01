@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Cajado extends Personagem {
 
     public Cajado() {
-        super("O Cajado", "Ancião Arcano com foco na magia.\nHabilidade: Transmutatio Elementorum: " +
+        super("O Cajado", "Ancião Arcano com foco na magia.\nHabilidade: Transmutatio Elementorum - " +
                 "Qualquer carta jogada não obedece a regra dos elementos.\n ");
     }
 

@@ -103,10 +103,20 @@ public class Jogador {
         }
     }
 
-    public void pensarEstrategia() {
-    }
+    public void aplicarEstrategia(Jogador adversario) { //(Hugo) Recebe o jogador adversário porque o Escudo aplica o nerf nele; Cajado efetivamente remove os elementos e resolve tudo no número; Espada é aplicado direto em Batalha.java
 
-    public void aplicarEstrategia(){
+        if (personagem.getNome().equals("O Escudo")) {
+
+            Escudo.modificaRegra(adversario.getBaralho());
+
+        }
+
+        else if (personagem.getNome().equals("O Cajado")) {
+
+            Cajado.modificaRegra(baralho);
+
+        }
+
     }
 
 }

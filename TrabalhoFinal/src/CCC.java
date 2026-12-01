@@ -8,6 +8,9 @@ public class CCC implements Jogo {
 
     protected int rodadas = 0;
     protected int empates = 0;
+    protected Jogador jogador1;
+    protected Jogador jogador2; //(Hugo) Esses atributos criam e guardam os jogadores pra poder usar mais em baixo
+    Scanner teclado = new Scanner(System.in); //(Hugo) Movi o teclado pra cá pra poder usar na classe inteira ao invés de localmente só em iniciarJogo()
 
     public int getRodadas() {
         return rodadas;
@@ -39,18 +42,30 @@ public class CCC implements Jogo {
 
     // (Matheus) Mostra regras, personagens e habilidades. Jogadores escolhem seu personagem e cria o baralho deles
     public ArrayList<Jogador> iniciarJogo() {
-        Scanner teclado = new Scanner(System.in);
+
+        rodadas = 0;
+        empates = 0; //(Hugo) Zera as estatísticas de partida pra caso os jogadores decidam jogar uma nova partida
+
         Jogador P1 = new Jogador();
         Jogador P2 = new Jogador();
         ArrayList<Jogador> Jogadores = new ArrayList<>();
         int escolha;
         String confirmacao = "N";
 
-        // (Matheus) !!! Depois escreve aqui as regras do jogo e dos personagens !!!
-        // (Matheus) Se possível, deixar dentro de caixinhas ou estilizar nossos printlns
         System.out.println("=======================================");
-        System.out.println(" | Regras do Jogo: |");
-        System.out.println(" | Personagens: |");
+        System.out.println(" BEM VINDOS AO CCC - Cartas, Classes e Combate!");
+        System.out.println(" REGRAS DO JOGO:");
+        System.out.println(" - Cada jogador recebe 10 cartas, com valor de 1 a 10 e um elemento: Fogo, Gelo ou Água.");
+        System.out.println(" - A cada rodada, cada jogador escolhe uma carta em segredo.");
+        System.out.println(" - Fogo vence Gelo, Gelo vence Água e Água vence Fogo.");
+        System.out.println(" - Com o mesmo elemento, vence o maior número. Mesmo elemento e mesmo número é empate.");
+        System.out.println(" - Quem vence a rodada ganha 1 ponto de vitória.");
+        System.out.println(" - Quando as cartas acabarem, vence quem tiver mais pontos.");
+        System.out.println("=======================================");
+        System.out.println(" PERSONAGENS");
+        System.out.println(" 1 - " + new Espada().contarHistoria());
+        System.out.println(" 2 - " + new Escudo().contarHistoria());
+        System.out.println(" 3 - " + new Cajado().contarHistoria());
         System.out.println("=======================================");
 
         // (Matheus) Jogador 1 escolhe seu personagem
@@ -130,10 +145,16 @@ public class CCC implements Jogo {
         Jogadores.add(P1);
         P2.setBaralho(criarBaralho());
         Jogadores.add(P2);
+
+        P1.aplicarEstrategia(P2);
+        P2.aplicarEstrategia(P1); //(Hugo) Se forem Cajado ou Escudo, aplicam suas habilidades contra seus adversários
+
+        jogador1 = P1;
+        jogador2 = P2; //(Hugo) Lembra dos jogadores criados lá no início? Agora o metodo jogarTurno() consegue usar eles pra fazer os confrontos de forma mais fácil, já que o metodo só recebia um jogador "neutro" e assim podemos diferenciar
         return Jogadores;
     }
 
-    // (Matheus) Método interno, usar dentro de IniciarJogo(). Cria as cartas dos jogadores
+    // (Matheus) Metodo interno, usar dentro de IniciarJogo(). Cria as cartas dos jogadores
     public ArrayList<Carta> criarBaralho() {
         ArrayList<Carta> baralho = new ArrayList<>();
 
@@ -155,30 +176,253 @@ public class CCC implements Jogo {
         return baralho;
     }
 
-    // (Matheus) Completar esse
+    public void limparTela() { //(Hugo) Pra impedir que os jogadores vejam as cartas e escolhas uns dos outros antes da rodada acabar
+
+        for (int i = 0; i < 50; i++) {
+
+            System.out.println();
+
+        } //(Hugo) Originalmente só tinha o print acima, mas pesquisei como deletar do terminal (do PC, não do IntelliJ pq nn dá eu acho) e achei a solução abaixo
+
+        System.out.print("\033[H\033[2J\033[3J"); //(Hugo) Isso faz a limpeza total do terminal através de comandos em octal, chamado "código de escape ANSI"
+        System.out.flush(); //(Hugo) Isso força que a limpeza seja imediata, e não depois de um novo comando
+
+    } //(Hugo) Essas duas ultimas linhas desse metodo só fazem algo se o jogo rodar como uma executável separada no terminal, rodando no IntelliJ elas não fazem nada, por isso mantive o print de 50 linhas se forem jogar no IntelliJ
+
+    public void esperarEnter(String mensagem) { //(Hugo) Pede uma confirmação antes de passar a vez, pra dar tempo do jogador parar de olhar a tela e deixar o outro jogar
+
+        System.out.println(mensagem);
+        teclado.nextLine();
+
+    }
+
     public void jogarTurno(Jogador jogador) {
 
+        Jogador adversario;
+
+        if (jogador == jogador1) {
+
+            adversario = jogador2;
+
+        } else {
+
+            adversario = jogador1;
+
+        }//(Hugo) Esse trecho acima determina quem é quem pra poder comparar as cartas
+         //(Hugo) Já esse trecho abaixo permite que os jogadores escolham as suas cartas, mostrando elemento e número, e caso eles digitem um valor inválido cai numa exceção até digitar um valor valido, removendo ao fim a carta das suas mãos
+
+        ArrayList<Carta> baralho = jogador.getBaralho();
+        ArrayList<Carta> baralhoAdversario = adversario.getBaralho();
+
+        int escolha;
+
+        esperarEnter("\n" + jogador.getPersonagem().getNome() + ", pressione Enter para ver suas cartas...");
+
+        System.out.println("\n" + jogador.getPersonagem().getNome() + " - Escolha sua carta:");
+
+        for (int i = 0; i < baralho.size(); i++) {
+
+            System.out.println((i + 1) + " - " + baralho.get(i).getValor() + " (" + baralho.get(i).getElemento() + ")");
+
+        }
+
+        do {
+
+            System.out.print("Digite o número da carta: ");
+
+            try {
+
+                escolha = teclado.nextInt();
+
+            }
+
+            catch (InputMismatchException e) {
+
+                teclado.nextLine();
+                escolha = 0;
+
+            }
+
+            if (escolha < 1 || escolha > baralho.size()) {
+
+                System.out.println("Escolha uma carta válida!");
+
+            }
+
+        } while (escolha < 1 || escolha > baralho.size());
+
+        teclado.nextLine();
+        limparTela();
+        esperarEnter(adversario.getPersonagem().getNome() + ", pressione Enter para ver suas cartas...");
+
+        Carta cartaJogador = baralho.remove(escolha - 1);
+
+        System.out.println("\n" + adversario.getPersonagem().getNome() + " - Escolha sua carta:");
+
+        for (int i = 0; i < baralhoAdversario.size(); i++) {
+
+            System.out.println((i + 1) + " - " + baralhoAdversario.get(i).getValor() + " (" + baralhoAdversario.get(i).getElemento() + ")");
+
+        }
+
+        do {
+
+            System.out.print("Digite o número da carta: ");
+
+            try {
+
+                escolha = teclado.nextInt();
+
+            }
+
+            catch (InputMismatchException e) {
+
+                teclado.nextLine();
+                escolha = 0;
+
+            }
+
+            if (escolha < 1 || escolha > baralhoAdversario.size()) {
+
+                System.out.println("Escolha uma carta válida!");
+
+            }
+
+        } while (escolha < 1 || escolha > baralhoAdversario.size());
+
+        teclado.nextLine();
+        limparTela();
+
+        Carta cartaAdversario = baralhoAdversario.remove(escolha - 1);
+
+        //(Hugo) Confronto em si e exibição do vencedor abaixo
+        int vitoriasJogador = jogador.getVitorias();
+        int vitoriasAdversario = adversario.getVitorias();
+
+        int resultado = Batalha.resultado(jogador, cartaJogador, adversario, cartaAdversario);
+
+        jogador.setUltimoTurno("Não");
+        adversario.setUltimoTurno("Não");
+
+        Jogador vencedor = null;
+
+        if (resultado != 0) {
+
+            if (jogador.getVitorias() > vitoriasJogador) {
+
+                vencedor = jogador;
+
+            } else {
+
+                vencedor = adversario;
+
+            }
+
+            vencedor.setUltimoTurno("Sim");
+
+            if (resultado == -2) {
+
+                System.out.println("\n" + vencedor.getPersonagem().getNome() + " venceu com ataque crítico!");
+
+            } else {
+
+                System.out.println("\n" + vencedor.getPersonagem().getNome() + " venceu!");
+
+            }
+
+        } else {
+
+            empates++;
+            System.out.println("\nEmpate!");
+
+        }
+
+        rodadas++;
+
+        //(Hugo) Atualização de quem está ganhando e exibição das cartas jogadas
+        if (jogador.getVitorias() > adversario.getVitorias()) {
+
+            jogador.setGanhando("Sim");
+            adversario.setGanhando("Não");
+
+        } else if (jogador.getVitorias() < adversario.getVitorias()) {
+
+            jogador.setGanhando("Não");
+            adversario.setGanhando("Sim");
+
+        } else {
+
+            jogador.setGanhando("Não");
+            adversario.setGanhando("Não");
+
+        }
+
+        System.out.println("\nCarta jogada: " + cartaJogador.getValor() + " (" + cartaJogador.getElemento() + ")");
+        System.out.println("Carta adversária: " + cartaAdversario.getValor() + " (" + cartaAdversario.getElemento() + ")");
+
+        pontuacao(jogador1, jogador2);
+
     }
 
-    // (Matheus) Completar esse
     public boolean jogoAcabou() {
-        return true;
+
+        return jogador1.getBaralho().isEmpty() && jogador2.getBaralho().isEmpty();
+
+    } //(Hugo) Checa se o jogo acabou se ambas as mãos estiverem vazias
+
+    public void mostrarVencedor() { //(Hugo) Autoexplicativo
+
+        System.out.println("FIM DE JOGO!");
+
+        if (jogador1.getVitorias() > jogador2.getVitorias()) {
+
+            System.out.println("Jogador 1 (" + jogador1.getPersonagem().getNome() + ") venceu a partida!");
+
+        } else if (jogador1.getVitorias() < jogador2.getVitorias()) {
+
+            System.out.println("Jogador 2 (" + jogador2.getPersonagem().getNome() + ") venceu a partida!");
+
+        } else {
+
+            System.out.println("A partida terminou empatada!");
+
+        }
+
     }
 
-    // (Matheus) Usar com estatisticas(), se der, juntar os dois
-    public static void pontuacao( Jogador j1, Jogador j2 ){
-        System.out.println( "==============================================================================================" );
-        System.out.println( "                Personagem:  | Vitórias: | Derrotas: | Venceu Último Turno: | Está Ganhando: |" );
-        System.out.printf( "- Jogador 1:     %8s    |    %2d     |    %2d     |          %s         |       %s      |\n"
-                , j1.personagem.getNome(), j1.getVitorias(), j1.getDerrotas(), j1.getUltimoTurno(), j1.getGanhando()  );
-        System.out.println( "----------------------------------------------------------------------------------------------" );
-        System.out.printf( "- Jogador 2:     %8s    |    %2d     |    %2d     |          %s         |       %s      |\n"
-                , j2.personagem.getNome(), j2.getVitorias(), j2.getDerrotas(), j2.getUltimoTurno(), j2.getGanhando()  );
-        System.out.println( "==============================================================================================" );
+    public boolean jogarNovamente() { //(Hugo) Permite jogar mais partidas antes de fechar o programa se os jogadores desejarem
+
+        String resposta;
+
+        do {
+
+            System.out.print("\nDeseja jogar outra partida? [Digite 'S'(Sim) ou 'N'(Não)]: ");
+            resposta = teclado.nextLine();
+
+        } while (!resposta.equals("S") && !resposta.equals("N"));
+
+        return resposta.equals("S");
+
     }
 
-    public void estatisticas() {
-        System.out.println( "- Partida: " + getRodadas() + " Rodadas e " + getEmpates() + " empates" );
-        System.out.println( "==============================================================================================" );
+    public void pontuacao(Jogador j1, Jogador j2) {
+
+        System.out.println("==============================================================================================");
+        System.out.println("                Personagem:  | Vitórias: | Derrotas: | Venceu Último Turno: | Está Ganhando: |");
+
+        System.out.printf("- Jogador 1:     %8s    |    %2d     |    %2d     |          %s         |       %s      |\n",
+                j1.getPersonagem().getNome(), j1.getVitorias(), j1.getDerrotas(), j1.getUltimoTurno(), j1.getGanhando());
+
+        System.out.println("----------------------------------------------------------------------------------------------");
+
+        System.out.printf("- Jogador 2:     %8s    |    %2d     |    %2d     |          %s         |       %s      |\n",
+                j2.getPersonagem().getNome(), j2.getVitorias(), j2.getDerrotas(), j2.getUltimoTurno(), j2.getGanhando());
+
+        System.out.println("==============================================================================================");
+
+        System.out.println("- Partida: " + getRodadas() + " Rodadas e " + getEmpates() + " empates");
+        System.out.println("==============================================================================================");
+
     }
+
 }

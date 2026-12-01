@@ -1,6 +1,6 @@
 public class Batalha {
 
-    // (Matheus) Esse método é interno, só serve pra ser usado dentro do método "resultado"
+    // (Matheus) Esse metodo é interno, só serve pra ser usado dentro do metodo "resultado"
     public static int batalhar( Carta a, Carta b ) {
         // (Matheus) Se ambas forem do mesmo elemento ou algum jogador for Cajado
         if( a.getElemento().equals(b.getElemento()) || a.getElemento().equals("X") || b.getElemento().equals("X") ) {
@@ -44,7 +44,7 @@ public class Batalha {
     public static int resultado(Jogador x, Carta a, Jogador y, Carta b) {
         switch( Batalha.batalhar( a, b ) ) {
             case -1: { // (Matheus) Carta b vence Carta a, vitória do Jogador y
-                if( y.getPersonagem().getNome().equals("A Espada") && Espada.modificaRegra( b, a ) == true ) {
+                if( y.getPersonagem().getNome().equals("A Espada") && Espada.modificaRegra(b, a)) {
                     y.setVitorias(y.getVitorias() + 2);
                     x.setDerrotas(x.getDerrotas() + 1);
                     return -2;
@@ -56,7 +56,7 @@ public class Batalha {
                 }
             }
             case 1: { // (Matheus) Carta a vence Carta b, vitória do Jogador x
-                if( x.getPersonagem().getNome().equals("A Espada") && Espada.modificaRegra( a, b ) == true ) {
+                if( x.getPersonagem().getNome().equals("A Espada") && Espada.modificaRegra(a, b)) {
                     x.setVitorias(x.getVitorias() + 2);
                     y.setDerrotas(y.getDerrotas() + 1);
                     return -2;
