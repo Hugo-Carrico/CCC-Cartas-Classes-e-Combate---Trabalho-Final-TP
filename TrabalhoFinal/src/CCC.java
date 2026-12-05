@@ -52,21 +52,33 @@ public class CCC implements Jogo {
         int escolha;
         String confirmacao = "N";
 
-        System.out.println("=======================================");
-        System.out.println(" BEM VINDOS AO CCC - Cartas, Classes e Combate!");
-        System.out.println(" REGRAS DO JOGO:");
-        System.out.println(" - Cada jogador recebe 10 cartas, com valor de 1 a 10 e um elemento: Fogo, Gelo ou Água.");
-        System.out.println(" - A cada rodada, cada jogador escolhe uma carta em segredo.");
-        System.out.println(" - Fogo vence Gelo, Gelo vence Água e Água vence Fogo.");
-        System.out.println(" - Com o mesmo elemento, vence o maior número. Mesmo elemento e mesmo número é empate.");
-        System.out.println(" - Quem vence a rodada ganha 1 ponto de vitória.");
-        System.out.println(" - Quando as cartas acabarem, vence quem tiver mais pontos.");
-        System.out.println("=======================================");
-        System.out.println(" PERSONAGENS");
+        centralizarTexto();
+        System.out.println("===========================================================================================");
+        centralizarTexto();
+        System.out.println("| BEM VINDOS AO CCC - Cartas, Classes e Combate!                                          |");
+        centralizarTexto();
+        System.out.println("| REGRAS DO JOGO:                                                                         |");
+        centralizarTexto();
+        System.out.println("| - Cada jogador recebe 10 cartas, com valor de 1 a 10 e um elemento: Fogo, Gelo ou Água. |");
+        centralizarTexto();
+        System.out.println("| - A cada rodada, cada jogador escolhe uma carta em segredo.                             |");
+        centralizarTexto();
+        System.out.println("| - Fogo vence Gelo, Gelo vence Água e Água vence Fogo.                                   |");
+        centralizarTexto();
+        System.out.println("| - Com o mesmo elemento, vence o maior número. Mesmo elemento e mesmo número é empate.   |");
+        centralizarTexto();
+        System.out.println("| - Quem vence a rodada ganha 1 ponto de vitória.                                         |");
+        centralizarTexto();
+        System.out.println("| - Quando as cartas acabarem, vence quem tiver mais pontos.                              |");
+        centralizarTexto();
+        System.out.println("===========================================================================================\n");
+        centralizarTexto();
+        System.out.println("                                        PERSONAGENS");
         System.out.println(" 1 - " + new Espada().contarHistoria());
         System.out.println(" 2 - " + new Escudo().contarHistoria());
         System.out.println(" 3 - " + new Cajado().contarHistoria());
-        System.out.println("=======================================");
+        System.out.println("============================================================================================" +
+                "================================================");
 
         // (Matheus) Jogador 1 escolhe seu personagem
         while( confirmacao.equals("N") ) {
@@ -91,7 +103,7 @@ public class CCC implements Jogo {
             confirmacao = teclado.nextLine();
 
             while( !confirmacao.equals("S") && !confirmacao.equals("N") ) {
-                System.out.println("Digite 'S'(Sim) ou 'N'(Não)");
+                System.out.println(" Digite 'S'(Sim) ou 'N'(Não)");
                 confirmacao = teclado.nextLine();
             }
 
@@ -162,13 +174,13 @@ public class CCC implements Jogo {
             int elemento = Jogo.criarNumeroAleatorio(1, 4);
             switch(elemento) {
                 case 1:
-                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "Fogo") );
+                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "FOGO") );
                     break;
                 case 2:
-                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "Gelo") );
+                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "GELO") );
                     break;
                 case 3:
-                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "Água") );
+                    baralho.add( new Carta(Jogo.criarNumeroAleatorio(1, 11), "ÁGUA") );
                     break;
             }
         }
@@ -220,10 +232,29 @@ public class CCC implements Jogo {
 
         System.out.println("\n" + jogador.getPersonagem().getNome() + " - Escolha sua carta:");
 
-        for (int i = 0; i < baralho.size(); i++) {
+        for (int i = 0; i < 3; i++) {
 
-            System.out.println((i + 1) + " - " + baralho.get(i).getValor() + " (" + baralho.get(i).getElemento() + ")");
+            if( i == baralho.size()) {
+                break;
+            }
+            else {
+                System.out.printf("[%d]------+\n", i + 1);
+                if (baralho.get(i).getElemento().equals("X")) {
+                    System.out.printf(" |   %s   |\n", baralho.get(i).getElemento());
+                } else {
+                    System.out.printf(" | %s  |\n", baralho.get(i).getElemento());
+                }
+                System.out.printf(" |   %-2s  |\n", baralho.get(i).getValor());
+                System.out.println(" |       |");
+                System.out.println(" +-------+\n");
+            }
+        }
 
+        if(baralho.size() > 3) {
+            System.out.println("Cartas restantes: " + (baralho.size() - 3));
+        }
+        else {
+            System.out.println("Cartas restantes: 0");
         }
 
         do {
@@ -259,10 +290,29 @@ public class CCC implements Jogo {
 
         System.out.println("\n" + adversario.getPersonagem().getNome() + " - Escolha sua carta:");
 
-        for (int i = 0; i < baralhoAdversario.size(); i++) {
+        for (int i = 0; i < 3; i++) {
 
-            System.out.println((i + 1) + " - " + baralhoAdversario.get(i).getValor() + " (" + baralhoAdversario.get(i).getElemento() + ")");
+            if(i == baralhoAdversario.size()) {
+                break;
+            }
+            else {
+                System.out.printf("[%d]------+\n", i + 1);
+                if (baralhoAdversario.get(i).getElemento().equals("X")) {
+                    System.out.printf(" |   %s   |\n", baralhoAdversario.get(i).getElemento());
+                } else {
+                    System.out.printf(" | %s  |\n", baralhoAdversario.get(i).getElemento());
+                }
+                System.out.printf(" |   %-2s  |\n", baralhoAdversario.get(i).getValor());
+                System.out.println(" |       |");
+                System.out.println(" +-------+\n");
+            }
+        }
 
+        if(baralhoAdversario.size() > 3) {
+            System.out.println("Cartas restantes: " + (baralhoAdversario.size() - 3));
+        }
+        else {
+            System.out.println("Cartas restantes: 0");
         }
 
         do {
@@ -423,6 +473,10 @@ public class CCC implements Jogo {
         System.out.println("- Partida: " + getRodadas() + " Rodadas e " + getEmpates() + " empates");
         System.out.println("==============================================================================================");
 
+    }
+
+    public void centralizarTexto() { // (Matheus) Apenas pra deixar o print mais curto
+        System.out.print("                                                              ");
     }
 
 }

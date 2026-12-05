@@ -3,7 +3,6 @@ public abstract class Personagem {
     protected String nome;
     protected String descricao;
 
-
     public String getNome() {
         return nome;
     }

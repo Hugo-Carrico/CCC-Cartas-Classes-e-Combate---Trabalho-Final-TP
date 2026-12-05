@@ -1,4 +1,4 @@
-public class Espada extends Personagem{
+public class Espada extends Personagem {
 
     public Espada() {
         super("A Espada", "Lendária Guerreira com foco no ataque.\nHabilidade: Ataque Crítico - Rodadas " +

@@ -15,23 +15,23 @@ public class Batalha {
             }
         }
         else { // (Matheus) Se ambas forem de elementos diferentes
-            if( a.getElemento().equals("Fogo") ) { // (Matheus) Fogo vs. Gelo e Fogo vs. Água
-                if( b.getElemento().equals("Gelo") ) {
+            if( a.getElemento().equals("FOGO") ) { // (Matheus) Fogo vs. Gelo e Fogo vs. Água
+                if( b.getElemento().equals("GELO") ) {
                     return 1;
                 }
                 else {
                     return -1;
                 }
             }
-            else if ( a.getElemento().equals("Gelo") ) { // (Matheus) Gelo vs. Água e Gelo vs. Fogo
-                if (b.getElemento().equals("Água")) {
+            else if ( a.getElemento().equals("GELO") ) { // (Matheus) Gelo vs. Água e Gelo vs. Fogo
+                if (b.getElemento().equals("ÁGUA")) {
                     return 1;
                 } else {
                     return -1;
                 }
             }
             else { // (Matheus) Por eliminação só resta água
-                if( b.getElemento().equals("Fogo") ) { // (Matheus) Água vs. Fogo e Água vs. Gelo
+                if( b.getElemento().equals("FOGO") ) { // (Matheus) Água vs. Fogo e Água vs. Gelo
                     return 1;
                 }
                 else {

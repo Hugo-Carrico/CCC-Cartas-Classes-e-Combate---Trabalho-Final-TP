@@ -22,7 +22,7 @@ public class Carta {
     }
 
     public boolean setElemento(String elemento) { // (Matheus) Só aceita os 3 elementos do jogo e o elemento curinga
-        if( elemento.equals( "Fogo" ) || elemento.equals( "Gelo" ) || elemento.equals ( "Água" ) || elemento.equals("X") ) {
+        if( elemento.equals("FOGO") || elemento.equals("GELO") || elemento.equals ("ÁGUA") || elemento.equals("X") ) {
             this.elemento = elemento;
             return true;
         }
