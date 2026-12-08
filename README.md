@@ -1,4 +1,4 @@
-# TrabFinalTP
+# CCC: Cartas, Classes e Combate
 Trabalho final de TP.
 Fazer uma apresentação em vídeo do nosso código de 8 a 12 minutos
 (Cerca de 2 minutos pra demonstração e cerca de 6 minutos para explicação) 
