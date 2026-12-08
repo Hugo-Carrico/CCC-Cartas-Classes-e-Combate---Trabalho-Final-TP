@@ -53,25 +53,25 @@ public class CCC implements Jogo {
         String confirmacao = "N";
 
         centralizarTexto();
-        System.out.println("===========================================================================================");
+        System.out.println("=================================================================================================================");
         centralizarTexto();
-        System.out.println("| BEM VINDOS AO CCC - Cartas, Classes e Combate!                                          |");
+        System.out.println("| BEM VINDOS AO CCC - Cartas, Classes e Combate!                                                                |");
         centralizarTexto();
-        System.out.println("| REGRAS DO JOGO:                                                                         |");
+        System.out.println("| REGRAS DO JOGO:                                                                                               |");
         centralizarTexto();
-        System.out.println("| - Cada jogador recebe 10 cartas, com valor de 1 a 10 e um elemento: Fogo, Gelo ou Água. |");
+        System.out.println("| - Cada jogador recebe 10 cartas, com 3 na mão por vez, com valor de 1 a 10 e um elemento: Fogo, Gelo ou Água. |");
         centralizarTexto();
-        System.out.println("| - A cada rodada, cada jogador escolhe uma carta em segredo.                             |");
+        System.out.println("| - A cada rodada, cada jogador escolhe uma carta em segredo.                                                   |");
         centralizarTexto();
-        System.out.println("| - Fogo vence Gelo, Gelo vence Água e Água vence Fogo.                                   |");
+        System.out.println("| - Fogo vence Gelo, Gelo vence Água e Água vence Fogo.                                                         |");
         centralizarTexto();
-        System.out.println("| - Com o mesmo elemento, vence o maior número. Mesmo elemento e mesmo número é empate.   |");
+        System.out.println("| - Com o mesmo elemento, vence o maior número. Mesmo elemento e mesmo número é empate.                         |");
         centralizarTexto();
-        System.out.println("| - Quem vence a rodada ganha 1 ponto de vitória.                                         |");
+        System.out.println("| - Quem vence a rodada ganha 1 ponto de vitória.                                                               |");
         centralizarTexto();
-        System.out.println("| - Quando as cartas acabarem, vence quem tiver mais pontos.                              |");
+        System.out.println("| - Quando as cartas acabarem, vence quem tiver mais pontos.                                                    |");
         centralizarTexto();
-        System.out.println("===========================================================================================\n");
+        System.out.println("=================================================================================================================\n");
         centralizarTexto();
         System.out.println("                                        PERSONAGENS");
         System.out.println(" 1 - " + new Espada().contarHistoria());
@@ -257,6 +257,8 @@ public class CCC implements Jogo {
             System.out.println("Cartas restantes: 0");
         }
 
+        int cartasNaMao = Math.min(3, baralho.size());
+
         do {
 
             System.out.print("Digite o número da carta: ");
@@ -274,13 +276,13 @@ public class CCC implements Jogo {
 
             }
 
-            if (escolha < 1 || escolha > baralho.size()) {
+            if (escolha < 1 || escolha > cartasNaMao) {
 
                 System.out.println("Escolha uma carta válida!");
 
             }
 
-        } while (escolha < 1 || escolha > baralho.size());
+        } while (escolha < 1 || escolha > cartasNaMao);
 
         teclado.nextLine();
         limparTela();
@@ -315,6 +317,8 @@ public class CCC implements Jogo {
             System.out.println("Cartas restantes: 0");
         }
 
+        int cartasNaMaoAdversario = Math.min(3, baralhoAdversario.size());
+
         do {
 
             System.out.print("Digite o número da carta: ");
@@ -332,13 +336,13 @@ public class CCC implements Jogo {
 
             }
 
-            if (escolha < 1 || escolha > baralhoAdversario.size()) {
+            if (escolha < 1 || escolha > cartasNaMaoAdversario) {
 
                 System.out.println("Escolha uma carta válida!");
 
             }
 
-        } while (escolha < 1 || escolha > baralhoAdversario.size());
+        } while (escolha < 1 || escolha > cartasNaMaoAdversario);
 
         teclado.nextLine();
         limparTela();
